@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Управление задачами</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-item {
+            transition: all 0.3s ease;
+        }
+        
+        .task-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-completed {
+            opacity: 0.6;
+        }
+        
+        .task-completed .task-text {
+            text-decoration: line-through;
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-slide-in {
+            animation: slideIn 0.3s ease;
+        }
+        
+        .checkbox-custom {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .checkbox-custom:checked {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+        }
+        
+        .checkbox-custom:checked::after {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-2xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-10">
+                <h1 class="text-5xl font-bold text-white mb-3">TaskFlow</h1>
+                <p class="text-white/80 text-lg">Организуй свои задачи эффективно</p>
+            </div>
+            
+            <!-- Main Card -->
+            <div class="bg-white rounded-3xl card-shadow p-8">
+                <!-- Add Task Form -->
+                <div class="mb-8">
+                    <div class="flex gap-3">
+                        <input 
+                            type="text" 
+                            id="taskInput" 
+                            placeholder="Добавить новую задачу..." 
+                            class="flex-1 px-6 py-4 border-2 border-gray-200 rounded-2xl text-gray-700 placeholder-gray-400 input-focus focus:outline-none focus:border-purple-500 transition-all"
+                        >
+                        <button 
+                            onclick="addTask()" 
+                            class="btn-gradient px-8 py-4 rounded-2xl text-white font-semibold flex items-center gap-2"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            Добавить
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Filter Tabs -->
+                <div class="flex gap-2 mb-6">
+                    <button onclick="filterTasks('all')" class="filter-btn active px-4 py-2 rounded-xl font-medium transition-all bg-purple-100 text-purple-700" data-filter="all">
+                        Все
+                    </button>
+                    <button onclick="filterTasks('active')" class="filter-btn px-4 py-2 rounded-xl font-medium transition-all text-gray-500 hover:bg-gray-100" data-filter="active">
+                        Активные
+                    </button>
+                    <button onclick="filterTasks('completed')" class="filter-btn px-4 py-2 rounded-xl font-medium transition-all text-gray-500 hover:bg-gray-100" data-filter="completed">
+                        Выполненные
+                    </button>
+                </div>
+                
+                <!-- Tasks List -->
+                <div id="tasksList" class="space-y-3">
+                    <!-- Tasks will be rendered here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyState" class="text-center py-12 hidden">
+                    <div class="text-6xl mb-4">📝</div>
+                    <p class="text-gray-400 text-lg">Список задач пуст</p>
+                    <p class="text-gray-300">Добавьте первую задачу!</p>
+                </div>
+                
+                <!-- Stats -->
+                <div id="stats" class="mt-8 pt-6 border-t border-gray-200 flex justify-between text-gray-500">
+                    <span id="totalTasks">Всего: 0</span>
+                    <span id="completedTasks">Выполнено: 0</span>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="text-center mt-8 text-white/60 text-sm">
+                <p>Создано с ❤️ для продуктивности</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
